@@ -13,7 +13,10 @@
           31
         ],
         "mustKeepValidTemperature": true,
-        "allowsCustodyOnly": true
+        "allowsCustodyOnly": true,
+        "currentBoxHeldUntil": 34,
+        "allowedHoldSite": "dock-coldroom",
+        "temperatureProof": "dock-signed"
       },
       "B": {
         "window": [
@@ -60,6 +63,16 @@
       "box": "cold-3",
       "probe": "new-P",
       "at": 30
+    },
+    {
+      "kind": "valid-hold-location-confirmed",
+      "location": "dock-coldroom",
+      "allowedJob": "A",
+      "span": [
+        30,
+        35
+      ],
+      "at": 30
     }
   ],
   "branches": [
@@ -94,6 +107,24 @@
         "job": "B",
         "box": "cold-8",
         "at": 32
+      },
+      {
+        "kind": "job-received",
+        "job": "A",
+        "carrier": "C2",
+        "box": "cold-3",
+        "at": 34
+      },
+      {
+        "kind": "physical-box-return",
+        "box": "cold-3",
+        "at": 34
+      },
+      {
+        "kind": "new-rental-asked",
+        "job": "B",
+        "box": "cold-8",
+        "at": 34
       }
     ],
     [
@@ -116,6 +147,13 @@
         "at": 31
       },
       {
+        "kind": "physical-hold-received",
+        "job": "A",
+        "location": "dock-coldroom",
+        "at": 31,
+        "releases": "cold-3"
+      },
+      {
         "kind": "new-box-lease-accepted",
         "job": "B",
         "box": "cold-3",
@@ -126,6 +164,12 @@
         "job": "A",
         "carrier": "C2",
         "at": 32
+      },
+      {
+        "kind": "new-transport-asked",
+        "job": "A",
+        "location": "dock-coldroom",
+        "at": 33
       }
     ]
   ]

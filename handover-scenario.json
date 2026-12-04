@@ -1,0 +1,132 @@
+{
+  "contract": {
+    "handoffDeadline": 31,
+    "equipment": {
+      "verifiedBox": "cold-3",
+      "spare": "cold-8",
+      "spareReadyAt": 34
+    },
+    "transport": {
+      "A": {
+        "window": [
+          25,
+          31
+        ],
+        "mustKeepValidTemperature": true,
+        "allowsCustodyOnly": true
+      },
+      "B": {
+        "window": [
+          27,
+          32
+        ],
+        "requiresNewRestrictionAck": true
+      }
+    }
+  },
+  "before": [
+    {
+      "kind": "in-transit",
+      "job": "A",
+      "box": "cold-3",
+      "carrier": "C1",
+      "policy": "R1",
+      "at": 25
+    },
+    {
+      "kind": "carrier-at-dock",
+      "carrier": "C2",
+      "job": "A",
+      "at": 28
+    },
+    {
+      "kind": "urgent-rule-effective",
+      "policy": "R2",
+      "at": 29
+    },
+    {
+      "kind": "box-offline",
+      "box": "cold-3",
+      "at": 29
+    },
+    {
+      "kind": "waiting-for-box",
+      "job": "B",
+      "box": "cold-3",
+      "at": 29
+    },
+    {
+      "kind": "physical-probe-matched",
+      "box": "cold-3",
+      "probe": "new-P",
+      "at": 30
+    }
+  ],
+  "branches": [
+    [
+      {
+        "kind": "custody-only-accepted",
+        "job": "A",
+        "carrier": "C2",
+        "at": 30
+      },
+      {
+        "kind": "local-reading-confirmed",
+        "job": "A",
+        "at": 30,
+        "controlCarrier": "C1",
+        "policy": "R1"
+      },
+      {
+        "kind": "new-policy-ack",
+        "box": "cold-3",
+        "policy": "R2",
+        "at": 31
+      },
+      {
+        "kind": "control-handoff-accepted",
+        "job": "A",
+        "carrier": "C2",
+        "at": 31
+      },
+      {
+        "kind": "reschedule-accepted",
+        "job": "B",
+        "box": "cold-8",
+        "at": 32
+      }
+    ],
+    [
+      {
+        "kind": "hold-accepted",
+        "job": "A",
+        "carrier": "C1",
+        "at": 30
+      },
+      {
+        "kind": "new-policy-ack",
+        "box": "cold-3",
+        "policy": "R2",
+        "at": 31
+      },
+      {
+        "kind": "physical-unload",
+        "job": "A",
+        "box": "cold-3",
+        "at": 31
+      },
+      {
+        "kind": "new-box-lease-accepted",
+        "job": "B",
+        "box": "cold-3",
+        "at": 32
+      },
+      {
+        "kind": "handoff-missed",
+        "job": "A",
+        "carrier": "C2",
+        "at": 32
+      }
+    ]
+  ]
+}

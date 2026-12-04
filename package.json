@@ -1,6 +1,6 @@
 {
   "name": "cc-cold-chain-control",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -8,6 +8,13 @@
   },
   "scripts": {
     "validate": "node src/validate-fixture.mjs fixtures/scenario.json",
-    "test": "node --test"
+    "fixture": "node src/cli.mjs fixture",
+    "test": "node --test",
+    "demo": "node src/cli.mjs demo",
+    "drill": "node src/cli.mjs drill",
+    "drill:json": "node src/cli.mjs drill --json",
+    "replay": "node src/cli.mjs replay",
+    "query": "node src/cli.mjs query",
+    "start": "node src/server.mjs"
   }
 }

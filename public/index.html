@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>冷链温控箱 · 运输交接核对台</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">❄</span>
+      <div>
+        <h1>冷链温控箱运输交接核对台</h1>
+        <p>责任段 · 测量代际 · 配置同步 · 遥测核对 · 交接接收条件</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <span id="health" class="health unknown">连接中…</span>
+      <button id="btn-seed" class="btn primary">载入内置演示批次</button>
+      <button id="btn-drill1" class="btn">演练分支一</button>
+      <button id="btn-drill2" class="btn">演练分支二</button>
+      <button id="btn-refresh" class="btn ghost">刷新</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="toolbar card">
+      <label>运输任务
+        <select id="task-select"><option value="">— 请选择任务 —</option></select>
+      </label>
+      <input id="task-id-input" type="text" placeholder="或输入任务 ID，如 TASK-DEMO-1 / JOB-A / T-BATCH-1" />
+      <button id="btn-query" class="btn primary">查询档案</button>
+      <span id="view-context" class="context"></span>
+    </section>
+
+    <section id="drill-panel" class="card hidden">
+      <div class="panel-head">
+        <h2 id="drill-title">演练结果</h2>
+        <button class="btn ghost" id="btn-drill-close">关闭</button>
+      </div>
+      <div id="drill-checks" class="checks"></div>
+      <div id="drill-report"></div>
+    </section>
+
+    <section id="report" class="report">
+      <div class="empty card">
+        <h2>还没有选择任务</h2>
+        <p>点击「载入内置演示批次」可生成两个完整任务（含实物先行交接、紧急限制冲突、探头换代会话与撤回重排）；
+           或运行 <code>npm run drill</code> 重放仓库自带的双分支交接演练。</p>
+        <p class="muted">所有数据均为本地合成数据，不连接真实设备或外部服务。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    本地 Node.js 零依赖运行 · 设备消息入口 <code>POST /api/ingest</code> · 承运操作入口 <code>POST /api/ops/:action</code> · 报告 <code>GET /api/tasks/:id/report</code>
+  </footer>
+  <script src="/app.js"></script>
+</body>
+</html>

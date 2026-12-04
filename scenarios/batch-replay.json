@@ -1,0 +1,108 @@
+{
+  "batchId": "batch-second-2026-12-02",
+  "description": "另一批箱体/探头/任务/交接：BOX-B7 演示模板修订不回写、校准+更换三世代、旧缓存跨代迟到、紧急收紧受限运行与 staged 正式转接；BOX-B9 演示范围不相交冲突→隔离→解除、交接撤回(实物已接走)→退回→DIRECT 重新安排、越权控制被拒。",
+  "clockNote": "所有时间为带时区 ISO 字符串；入口 at 为操作/接收兜底时间，设备消息另带 observedAt/receivedAt。",
+  "taskIds": ["T-BATCH-1", "T-BATCH-2"],
+  "entries": [
+    { "at": "2026-12-02T07:00:00.000Z", "call": "registerCarrier", "args": { "id": "C7", "name": "北段承运 C7" } },
+    { "at": "2026-12-02T07:00:00.000Z", "call": "registerCarrier", "args": { "id": "C8", "name": "接驳承运 C8" } },
+    { "at": "2026-12-02T07:00:00.000Z", "call": "registerCarrier", "args": { "id": "C11", "name": "东线首段 C11" } },
+    { "at": "2026-12-02T07:00:00.000Z", "call": "registerCarrier", "args": { "id": "C12", "name": "东线接驳 C12（途中撤回）" } },
+    { "at": "2026-12-02T07:00:00.000Z", "call": "registerCarrier", "args": { "id": "C13", "name": "重排承运 C13" } },
+    { "at": "2026-12-02T07:01:00.000Z", "call": "registerSite", "args": { "id": "SITE-DOCK-7", "name": "七号码头冷库暂存点", "location": "dock-7-coldroom", "temperatureProof": "dock-signed" } },
+    { "at": "2026-12-02T07:02:00.000Z", "call": "registerBox", "args": { "id": "BOX-B7", "kind": "cold_chain_box", "hardwareEpoch": "hw-b7" } },
+    { "at": "2026-12-02T07:02:00.000Z", "call": "registerBox", "args": { "id": "BOX-B9", "kind": "cold_chain_box", "hardwareEpoch": "hw-b9" } },
+    { "at": "2026-12-02T06:50:00.000Z", "call": "registerProbe", "args": { "id": "PRB-7A", "serial": "SN-7A-001", "boxId": "BOX-B7", "model": "PT100", "installedAt": "2026-12-02T06:50:00.000Z", "calibration": { "offsetC": 0, "certificate": "CAL-7A-INIT" } } },
+    { "at": "2026-12-02T06:55:00.000Z", "call": "registerProbe", "args": { "id": "PRB-9A", "serial": "SN-9A-001", "boxId": "BOX-B9", "model": "PT100", "installedAt": "2026-12-02T06:55:00.000Z", "calibration": { "offsetC": 0, "certificate": "CAL-9A-INIT" } } },
+    { "at": "2026-12-02T06:30:00.000Z", "call": "publishTemplateVersion", "args": { "templateId": "TPL-BIO", "version": "2026.01", "issuedAt": "2026-12-02T06:30:00.000Z", "constraints": { "minC": 2, "maxC": 8 }, "control": { "mode": "COOL", "setpointC": 5 } } },
+
+    { "at": "2026-12-02T08:00:00.000Z", "call": "createTask", "args": {
+      "id": "T-BATCH-1", "code": "批次二任务一（B7 生物样本）", "boxId": "BOX-B7",
+      "sample": { "type": "biological_specimen", "desc": "合成批次二样本，承诺 2–8°C" },
+      "templateId": "TPL-BIO", "templateVersion": "2026.01",
+      "segments": [
+        { "index": 0, "carrierId": "C7", "role": "北段 C7", "plannedFrom": "2026-12-02T08:00:00.000Z", "plannedTo": "2026-12-02T10:30:00.000Z", "location": "北仓" },
+        { "index": 1, "carrierId": "C8", "role": "接驳 C8", "plannedFrom": "2026-12-02T10:00:00.000Z", "plannedTo": "2026-12-02T12:30:00.000Z", "location": "dock-7-coldroom" }
+      ]
+    } },
+    { "at": "2026-12-02T08:05:00.000Z", "call": "confirmPacking", "args": { "taskId": "T-BATCH-1", "actorCarrierId": "C7", "note": "装箱确认，冻结 TPL-BIO@2026.01" } },
+    { "at": "2026-12-02T08:10:05.000Z", "call": "ingestDeviceMessage", "args": { "boxId": "BOX-B7", "message": { "eventId": "b2-e-001", "messageId": "b2-m-001", "type": "temperature_sampled", "sequence": 1, "observedAt": "2026-12-02T08:10:00.000Z", "receivedAt": "2026-12-02T08:10:05.000Z", "payload": { "valueC": 4.6, "unit": "C", "probeId": "PRB-7A" } } } },
+    { "at": "2026-12-02T08:30:05.000Z", "call": "ingestDeviceMessage", "args": { "boxId": "BOX-B7", "message": { "eventId": "b2-e-002", "messageId": "b2-m-002", "type": "temperature_sampled", "sequence": 2, "observedAt": "2026-12-02T08:30:00.000Z", "receivedAt": "2026-12-02T08:30:05.000Z", "payload": { "valueC": 5.0, "unit": "C", "probeId": "PRB-7A" } } } },
+    { "at": "2026-12-02T08:50:05.000Z", "call": "ingestDeviceMessage", "args": { "boxId": "BOX-B7", "message": { "eventId": "b2-e-003", "messageId": "b2-m-003", "type": "temperature_sampled", "sequence": 3, "observedAt": "2026-12-02T08:50:00.000Z", "receivedAt": "2026-12-02T08:50:05.000Z", "payload": { "valueC": 4.8, "unit": "C", "probeId": "PRB-7A" } } } },
+    { "at": "2026-12-02T09:00:00.000Z", "call": "calibrateProbe", "args": { "probeId": "PRB-7A", "boxId": "BOX-B7", "offsetC": -0.3, "certificate": "CAL-7A-RECAL-0900", "note": "现场重新校准，读数偏高 0.3°C" } },
+    { "at": "2026-12-02T09:10:05.000Z", "call": "ingestDeviceMessage", "args": { "boxId": "BOX-B7", "message": { "eventId": "b2-e-004", "messageId": "b2-m-004", "type": "temperature_sampled", "sequence": 4, "observedAt": "2026-12-02T09:10:00.000Z", "receivedAt": "2026-12-02T09:10:05.000Z", "payload": { "valueC": 5.2, "unit": "C", "probeId": "PRB-7A" } } } },
+    { "at": "2026-12-02T09:25:05.000Z", "call": "ingestDeviceMessage", "args": { "boxId": "BOX-B7", "message": { "eventId": "b2-e-005", "messageId": "b2-m-005", "type": "temperature_sampled", "sequence": 5, "observedAt": "2026-12-02T09:25:00.000Z", "receivedAt": "2026-12-02T09:25:05.000Z", "payload": { "valueC": 5.6, "unit": "C", "probeId": "PRB-7A" } } } },
+    { "at": "2026-12-02T09:30:00.000Z", "call": "publishTemplateVersion", "args": { "templateId": "TPL-BIO", "version": "2026.02", "issuedAt": "2026-12-02T09:30:00.000Z", "constraints": { "minC": 3, "maxC": 7 }, "control": { "mode": "COOL", "setpointC": 5 } } },
+    { "at": "2026-12-02T09:32:00.000Z", "call": "publishEmergencyRestriction", "args": {
+      "restrictionId": "EMG-7-01", "version": "v1", "title": "七号批次紧急收紧限制 2–6°C",
+      "validFrom": "2026-12-02T09:32:00.000Z", "validTo": "2026-12-02T13:00:00.000Z",
+      "scope": { "type": "box", "id": "BOX-B7" }, "envelope": { "minC": 2, "maxC": 6 }, "control": { "mode": "COOL", "setpointC": 5 }, "severity": "HIGH"
+    } },
+    { "at": "2026-12-02T09:35:00.000Z", "call": "ingestDeviceMessage", "args": { "boxId": "BOX-B7", "message": { "eventId": "b2-e-offline-7", "messageId": "b2-m-conn-offline-7", "type": "connection_status", "sequence": 6, "observedAt": "2026-12-02T09:35:00.000Z", "receivedAt": "2026-12-02T09:35:02.000Z", "payload": { "status": "offline", "reason": "冷藏车厢链路中断" } } } },
+    { "at": "2026-12-02T09:40:00.000Z", "call": "resolveConflict", "args": { "conflictId": "CF-1", "decision": "RESTRICTED_RUN", "actor": "dispatch-desk", "note": "范围收紧但可行：后台按交集 [2,6] 核对，箱端恢复后立即同步 R2 配置" } },
+    { "at": "2026-12-02T09:50:00.000Z", "call": "createHandover", "args": {
+      "id": "HO-BATCH-1", "taskId": "T-BATCH-1", "fromCarrierId": "C7", "toCarrierId": "C8", "mode": "CUSTODY_STAGED",
+      "deadlineAt": "2026-12-02T10:30:00.000Z", "location": "dock-7-coldroom", "segmentIndex": 1, "requiresRestrictionAck": true,
+      "note": "C8 已到装载点；BOX-B7 离线且新限制无回执，先办理实物接走"
+    } },
+    { "at": "2026-12-02T10:05:00.000Z", "call": "recordPhysicalPickup", "args": { "handoverId": "HO-BATCH-1", "siteActorId": "dock7-clerk", "location": "dock-7-coldroom", "acceptedByCarrierId": "C8", "note": "站点实际办理：实物由 C8 接走，温控控制权暂留 C7" } },
+    { "at": "2026-12-02T10:18:00.000Z", "call": "ingestDeviceMessage", "args": { "boxId": "BOX-B7", "message": { "eventId": "b2-e-state-old", "messageId": "b2-m-state-old", "type": "controller_state", "sequence": 7, "observedAt": "2026-12-02T10:15:00.000Z", "receivedAt": "2026-12-02T10:18:00.000Z", "payload": { "online": true, "adoption": { "taskId": "T-BATCH-1", "generationId": "GEN-PRB-7A-2", "mode": "COOL", "setpointC": 5, "note": "断网期间按装箱冻结的 R1 任务约束持续运行" } } } } },
+    { "at": "2026-12-02T10:20:00.000Z", "call": "ingestDeviceMessage", "args": { "boxId": "BOX-B7", "message": { "eventId": "b2-e-probe-replace", "messageId": "b2-m-probe-replace", "type": "probe_replaced", "sequence": 8, "observedAt": "2026-12-02T10:00:00.000Z", "receivedAt": "2026-12-02T10:20:00.000Z", "payload": { "newProbeId": "PRB-7B", "serial": "SN-7B-002", "model": "PT100", "calibration": { "offsetC": 0, "certificate": "CAL-7B-NEW" }, "reason": "replaced-at-dock" } } } },
+    { "at": "2026-12-02T10:21:00.000Z", "call": "ingestDeviceMessage", "args": { "boxId": "BOX-B7", "message": { "eventId": "b2-e-late-cache", "messageId": "b2-m-late-cache", "type": "temperature_batch", "sequence": 9, "observedAt": "2026-12-02T10:21:00.000Z", "receivedAt": "2026-12-02T10:21:30.000Z", "payload": { "origin": "cached_batch", "readings": [
+      { "observedAt": "2026-12-02T09:45:00.000Z", "valueC": 7.0, "probeId": "PRB-7A", "generationId": "GEN-PRB-7A-2" },
+      { "observedAt": "2026-12-02T09:55:00.000Z", "valueC": 6.4, "probeId": "PRB-7A" }
+    ] } } } },
+    { "at": "2026-12-02T10:22:00.000Z", "call": "ingestDeviceMessage", "args": { "boxId": "BOX-B7", "message": { "eventId": "b2-e-local-7", "messageId": "b2-m-local-7", "type": "temperature_sampled", "sequence": 10, "observedAt": "2026-12-02T10:22:00.000Z", "receivedAt": "2026-12-02T10:22:10.000Z", "payload": { "valueC": 5.4, "unit": "C", "probeId": "PRB-7B", "origin": "field_local" } } } },
+    { "at": "2026-12-02T10:23:00.000Z", "call": "submitFieldProof", "args": { "handoverId": "HO-BATCH-1", "evidence": { "type": "local_reading", "documentRef": "DOCK7-LOCAL-1023", "passed": true, "note": "新探头现场实测 5.4°C，落在任务范围与 EMG-7-01 包络内" }, "note": "现场证明箱体可承接收紧限制" } },
+    { "at": "2026-12-02T10:24:00.000Z", "call": "ingestDeviceMessage", "args": { "boxId": "BOX-B7", "message": { "eventId": "b2-e-ack-emg7", "messageId": "b2-m-ack-emg7", "type": "config_ack", "sequence": 11, "observedAt": "2026-12-02T10:24:00.000Z", "receivedAt": "2026-12-02T10:24:03.000Z", "payload": { "policyId": "EMG-7-01", "result": "applied", "adoptedTaskId": "T-BATCH-1", "generationId": "GEN-PRB-7B-1", "mode": "COOL", "setpointC": 5 } } } },
+    { "at": "2026-12-02T10:30:00.000Z", "call": "completeHandover", "args": { "handoverId": "HO-BATCH-1", "actorUserId": "c8-dispatcher", "note": "接收清单全部满足，截止时刻正式转接 C8" } },
+    { "at": "2026-12-02T11:00:05.000Z", "call": "ingestDeviceMessage", "args": { "boxId": "BOX-B7", "message": { "eventId": "b2-e-after-transfer", "messageId": "b2-m-after-transfer", "type": "temperature_sampled", "sequence": 12, "observedAt": "2026-12-02T11:00:00.000Z", "receivedAt": "2026-12-02T11:00:05.000Z", "payload": { "valueC": 5.8, "unit": "C", "probeId": "PRB-7B" } } } },
+    { "at": "2026-12-02T11:10:00.000Z", "call": "ackAlarm", "args": { "alarmId": "ALM-2", "actor": "c7-duty", "note": "迟到旧代际读数触发的紧急包络告警已核对归段，确认知晓，继续观察" } },
+    { "at": "2026-12-02T12:30:00.000Z", "call": "deliverTask", "args": { "taskId": "T-BATCH-1", "actorCarrierId": "C8", "proof": "POD-B7-1230" } },
+    { "at": "2026-12-02T12:35:00.000Z", "call": "returnBox", "args": { "boxId": "BOX-B7", "to": "POOL", "note": "签收后归还" } },
+
+    { "at": "2026-12-02T08:10:00.000Z", "call": "createTask", "args": {
+      "id": "T-BATCH-2", "code": "批次二任务二（B9 冲突与撤回重排）", "boxId": "BOX-B9",
+      "sample": { "type": "biological_specimen", "desc": "合成样本，承诺 2–8°C" },
+      "templateId": "TPL-BIO", "templateVersion": "2026.01",
+      "segments": [
+        { "index": 0, "carrierId": "C11", "role": "首段 C11", "plannedFrom": "2026-12-02T08:10:00.000Z", "plannedTo": "2026-12-02T11:00:00.000Z", "location": "东仓" },
+        { "index": 1, "carrierId": "C12", "role": "拟接驳 C12", "plannedFrom": "2026-12-02T10:30:00.000Z", "plannedTo": "2026-12-02T13:00:00.000Z", "location": "dock-7-coldroom" },
+        { "index": 2, "carrierId": "C13", "role": "重排 C13", "plannedFrom": "2026-12-02T12:00:00.000Z", "plannedTo": "2026-12-02T15:00:00.000Z", "location": "dock-7-coldroom" }
+      ]
+    } },
+    { "at": "2026-12-02T08:15:00.000Z", "call": "confirmPacking", "args": { "taskId": "T-BATCH-2", "actorCarrierId": "C11" } },
+    { "at": "2026-12-02T08:30:05.000Z", "call": "ingestDeviceMessage", "args": { "boxId": "BOX-B9", "message": { "eventId": "b2-e-9-001", "messageId": "b2-m-9-001", "type": "temperature_sampled", "sequence": 1, "observedAt": "2026-12-02T08:30:00.000Z", "receivedAt": "2026-12-02T08:30:05.000Z", "payload": { "valueC": 4.9, "unit": "C", "probeId": "PRB-9A" } } } },
+    { "at": "2026-12-02T09:00:05.000Z", "call": "ingestDeviceMessage", "args": { "boxId": "BOX-B9", "message": { "eventId": "b2-e-9-002", "messageId": "b2-m-9-002", "type": "temperature_sampled", "sequence": 2, "observedAt": "2026-12-02T09:00:00.000Z", "receivedAt": "2026-12-02T09:00:05.000Z", "payload": { "valueC": 5.1, "unit": "C", "probeId": "PRB-9A" } } } },
+    { "at": "2026-12-02T10:00:00.000Z", "call": "publishEmergencyRestriction", "args": {
+      "restrictionId": "EMG-9-01", "version": "v1", "title": "安全部门紧急冻结限制 -25–-10°C（演练冲突）",
+      "validFrom": "2026-12-02T10:00:00.000Z", "validTo": "2026-12-02T10:50:00.000Z",
+      "scope": { "type": "task", "id": "T-BATCH-2" }, "envelope": { "minC": -25, "maxC": -10 }, "severity": "CRITICAL"
+    } },
+    { "at": "2026-12-02T10:05:00.000Z", "call": "resolveConflict", "args": { "conflictId": "CF-2", "decision": "ISOLATE", "actor": "security-officer", "note": "包络与冻结范围不相交，立即隔离 BOX-B9 等待安全复核" } },
+    { "at": "2026-12-02T10:10:00.000Z", "call": "createHandover", "args": {
+      "id": "HO-BATCH-2", "taskId": "T-BATCH-2", "fromCarrierId": "C11", "toCarrierId": "C12", "mode": "CUSTODY_STAGED",
+      "deadlineAt": "2026-12-02T11:00:00.000Z", "location": "dock-7-coldroom", "segmentIndex": 1,
+      "note": "隔离期间仍办理实物交接申请；控制权不转移"
+    } },
+    { "at": "2026-12-02T10:20:00.000Z", "call": "recordPhysicalPickup", "args": { "handoverId": "HO-BATCH-2", "siteActorId": "dock7-clerk", "location": "dock-7-coldroom", "acceptedByCarrierId": "C12" } },
+    { "at": "2026-12-02T10:25:00.000Z", "call": "withdrawHandover", "args": { "handoverId": "HO-BATCH-2", "byParty": "to", "byCarrierId": "C12", "reason": "vehicle-equipment-fault", "note": "C12 车辆制冷故障，途中撤回；实物已在 C12 处" } },
+    { "at": "2026-12-02T10:40:00.000Z", "call": "recordPhysicalReturn", "args": { "handoverId": "HO-BATCH-2", "location": "dock-7-coldroom", "note": "实物退回 C11，责任台账恢复" } },
+    { "at": "2026-12-02T10:55:00.000Z", "call": "liftIsolation", "args": { "taskId": "T-BATCH-2", "actor": "security-officer", "note": "EMG-9-01 已于 10:50 到期，复核解除隔离" } },
+    { "at": "2026-12-02T10:56:00.000Z", "call": "resolveAlarm", "args": { "alarmId": "ALM-3", "actor": "dispatch-desk", "note": "EMG-9-01 到期且箱体从未回执该不可行配置，部署单 DEP-2 作废，关闭配置待回执告警" } },
+    { "at": "2026-12-02T11:00:00.000Z", "call": "createHandover", "args": {
+      "id": "HO-BATCH-3", "taskId": "T-BATCH-2", "fromCarrierId": "C11", "toCarrierId": "C13", "mode": "DIRECT",
+      "deadlineAt": "2026-12-02T12:00:00.000Z", "location": "dock-7-coldroom", "segmentIndex": 2,
+      "note": "撤回后再次安排的下一段 C13，直接交接"
+    } },
+    { "at": "2026-12-02T11:04:00.000Z", "call": "ingestDeviceMessage", "args": { "boxId": "BOX-B9", "message": { "eventId": "b2-e-9-online", "messageId": "b2-m-9-online", "type": "connection_status", "sequence": 3, "observedAt": "2026-12-02T11:04:00.000Z", "receivedAt": "2026-12-02T11:04:02.000Z", "payload": { "status": "online" } } } },
+    { "at": "2026-12-02T11:05:00.000Z", "call": "confirmHandover", "args": { "handoverId": "HO-BATCH-3", "party": "from", "actorCarrierId": "C11", "userId": "c11-driver" } },
+    { "at": "2026-12-02T11:10:00.000Z", "call": "confirmHandover", "args": { "handoverId": "HO-BATCH-3", "party": "to", "actorCarrierId": "C13", "userId": "c13-driver" } },
+    { "at": "2026-12-02T11:12:05.000Z", "call": "ingestDeviceMessage", "args": { "boxId": "BOX-B9", "message": { "eventId": "b2-e-9-ready", "messageId": "b2-m-9-ready", "type": "temperature_sampled", "sequence": 4, "observedAt": "2026-12-02T11:12:00.000Z", "receivedAt": "2026-12-02T11:12:05.000Z", "payload": { "valueC": 4.7, "unit": "C", "probeId": "PRB-9A" } } } },
+    { "at": "2026-12-02T11:15:00.000Z", "call": "completeHandover", "args": { "handoverId": "HO-BATCH-3", "actorUserId": "dispatch-desk", "note": "双方确认+在域读数+告警闭合，正式转接 C13" } },
+    { "at": "2026-12-02T11:20:00.000Z", "call": "sendControlCommand", "args": { "taskId": "T-BATCH-2", "carrierId": "C13", "actorUserId": "c13-driver", "command": { "type": "set_setpoint", "setpointC": 4.5 } } },
+    { "at": "2026-12-02T11:21:00.000Z", "call": "sendControlCommand", "args": { "taskId": "T-BATCH-2", "carrierId": "C11", "actorUserId": "c11-driver", "command": { "type": "set_setpoint", "setpointC": 6 } }, "expectError": "FORBIDDEN_NOT_RESPONSIBLE" },
+    { "at": "2026-12-02T15:00:00.000Z", "call": "deliverTask", "args": { "taskId": "T-BATCH-2", "actorCarrierId": "C13", "proof": "POD-B9-1500" } },
+    { "at": "2026-12-02T15:05:00.000Z", "call": "returnBox", "args": { "boxId": "BOX-B9", "to": "POOL" } }
+  ]
+}
